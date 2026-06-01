@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Kelulusan SD Negeri Badal 2</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #0f172a;
+            --accent-color: #f59e0b;
+            --bg-color: #f0f4f8;
+            --text-color: #334155;
+            --card-bg: #ffffff;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+        header {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: #fff;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .logo-container {
+            margin-bottom: 15px;
+        }
+        .school-logo {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: white;
+            padding: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        header p {
+            font-size: 1.05rem;
+            margin-top: 5px;
+            opacity: 0.85;
+        }
+        .admin-trigger {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.25);
+            transition: all 0.2s;
+        }
+        .admin-trigger:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+            padding: 35px;
+            margin-bottom: 25px;
+        }
+        .text-center { text-align: center; }
+        
+        /* Countdown Area */
+        .countdown-container {
+            background: #fff9e6;
+            border: 1px solid #ffeaa7;
+            color: #d63031;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.08);
+        }
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .countdown-box {
+            background: var(--secondary-color);
+            color: #fff;
+            padding: 12px 18px;
+            border-radius: 8px;
+            min-width: 75px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .countdown-box .num {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: block;
+            font-family: monospace;
+        }
+        .countdown-box .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            opacity: 0.75;
+        }
+
+        /* Input Controls */
+        .form-group { margin-bottom: 20px; text-align: left; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; color: #475569; }
+        input[type="text"], input[type="password"], input[type="datetime-local"], select, color {
+            width: 100%; padding: 12px 16px; font-size: 1rem; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; transition: all 0.2s;
+        }
+        input[type="text"]:focus, select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.15);
+        }
+        .color-pickers {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        .color-picker-item {
+            text-align: center;
+            background: #f8fafc;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        .color-picker-item input {
+            height: 40px;
+            cursor: pointer;
+            padding: 0;
+            width: 60px;
+            border: none;
+            background: none;
+        }
+        
+        /* Buttons */
+        .btn {
+            background-color: var(--primary-color); color: white; border: none; padding: 14px 28px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; width: 100%; transition: all 0.2s;
+        }
+        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .btn-secondary { background-color: #64748b; }
+        .btn-danger { background-color: #dc2626; }
+        .btn-success { background-color: #16a34a; }
+        .btn-group { display: flex; gap: 12px; margin-top: 15px; }
+
+        /* Results & Photos */
+        .result-box { margin-top: 30px; padding: 30px; border-radius: 12px; display: none; text-align: center; }
+        .status-lulus { background-color: #ecfdf5; border: 2px solid #10b981; color: #065f46; }
+        .status-tidak { background-color: #fef2f2; border: 2px solid #ef4444; color: #991b1b; }
+        .status-badge { display: inline-block; padding: 8px 24px; font-weight: 800; font-size: 1.5rem; border-radius: 50px; margin-top: 15px; color: white; letter-spacing: 1px; }
+        .status-lulus .status-badge { background-color: #10b981; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); }
+        .status-tidak .status-badge { background-color: #ef4444; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3); }
+        
+        .student-photo-frame {
+            margin: 15px auto;
+            width: 130px;
+            height: 170px;
+            border: 4px solid white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 6px;
+            background-color: #e2e8f0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .student-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .table-info { width: 100%; margin-top: 20px; border-collapse: collapse; text-align: left; }
+        .table-info td { padding: 10px; border-bottom: 1px solid rgba(0,0,0,0.06); font-size: 1.05rem; }
+        .table-info td:first-child { font-weight: 600; width: 35%; color: #475569; }
+
+        /* Admin Panel Sections */
+        .admin-panel { display: none; border-top: 5px solid #2563eb; }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; padding-bottom: 12px; border-bottom: 2px solid #f1f5f9; }
+        .admin-section { background: #f8fafc; padding: 20px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #e2e8f0; }
+        .admin-section h3 { margin-bottom: 15px; font-size: 1.1rem; color: #1e293b; display: flex; align-items: center; gap: 8px; }
+        
+        .photo-list-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            max-height: 250px;
+            overflow-y: auto;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        .photo-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f1f5f9;
+            padding: 8px;
+            border-radius: 6px;
+        }
+        .photo-thumb {
+            width: 40px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 3px;
+            background: #cbd5e1;
+        }
+        .data-table-container { max-height: 250px; overflow-y: auto; border-radius: 8px; border: 1px solid #e2e8f0; background: white; }
+        .data-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: left; }
+        .data-table th, .data-table td { padding: 12px; border-bottom: 1px solid #e2e8f0; }
+        .data-table th { background-color: #f1f5f9; position: sticky; top: 0; font-weight: 600; }
+        
+        .file-drop-zone {
+            border: 2px dashed #cbd5e1; padding: 20px; border-radius: 8px; text-align: center; background: white; cursor: pointer; transition: all 0.2s;
+        }
+        .file-drop-zone:hover { border-color: var(--primary-color); background: #f8fafc; }
+        .alert-error { color: #dc2626; background: #fee2e2; padding: 12px; border-radius: 8px; margin-top: 15px; display: none; font-weight: 600; text-align: center; }
+        
+        footer { text-align: center; padding: 30px; font-size: 0.85rem; color: #64748b; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <header id="mainHeader">
+        <span class="admin-trigger" onclick="toggleAdminView()">⚙️ Menu Admin</span>
+        <div class="logo-container">
+            <img id="logoApp" src="https://upload.wikimedia.org/wikipedia/commons/9/9c/Logo_Tut_Wuri_Handayani.png" class="school-logo" alt="Logo Sekolah">
+        </div>
+        <h1 id="txtTitleSchool">SD NEGERI BADAL 2</h1>
+        <p id="txtSubTitle">Sistem Informasi Pengumuman Kelulusan Siswa Kelas VI</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- COUNTDOWN TIMER -->
+        <div id="countdownSection" class="countdown-container" style="display: none;">
+            <h3 id="txtCountdownHeader">PENGUMUMAN BELUM DIRILIS</h3>
+            <p style="font-size: 0.9rem; opacity: 0.9;">Silakan tunggu sampai hitungan mundur selesai untuk memeriksa kelulusan:</p>
+            <div class="countdown-timer">
+                <div class="countdown-box"><span class="num" id="timer-d">00</span><span class="label">Hari</span></div>
+                <div class="countdown-box"><span class="num" id="timer-h">00</span><span class="label">Jam</span></div>
+                <div class="countdown-box"><span class="num" id="timer-m">00</span><span class="label">Menit</span></div>
+                <div class="countdown-box"><span class="num" id="timer-s">00</span><span class="label">Detik</span></div>
+            </div>
+        </div>
+
+        <!-- PUBLIC SEARCH CARD -->
+        <div id="searchPanel" class="card">
+            <h2 class="text-center" style="margin-bottom: 8px; color: #1e293b;">Pencarian Status Kelulusan</h2>
+            <p class="text-center" style="color: #64748b; margin-bottom: 25px; font-size: 0.9rem;">
+                Masukkan Nomor Induk Siswa Nasional (NISN) atau Nomor Ujian Murid secara tepat.
+            </p>
+            
+            <div id="searchFormBlock">
+                <div class="form-group">
+                    <input type="text" id="searchInput" placeholder="Contoh: 0133718154 atau 001" style="text-align: center; font-size: 1.1rem; font-weight: 600; letter-spacing: 0.5px;">
+                </div>
+                <button class="btn" onclick="executeSearch()">Periksa Kelulusan Murid</button>
+            </div>
+
+            <div id="searchLockedBlock" class="text-center" style="display: none; padding: 20px; color: #dc2626; font-weight: bold; background: #fee2e2; border-radius: 8px;">
+                🔒 Fitur pencarian ditutup sementara hingga waktu hitung mundur selesai rilis.
+            </div>
+
+            <div id="searchError" class="alert-error">
+                Data Tidak Ditemukan! Harap periksa kembali keselarasan nomor yang Anda ketikkan.
+            </div>
+
+            <!-- RESULT DETAILS VIEW -->
+            <div id="searchResultBox" class="result-box">
+                <h3 style="font-size: 1.2rem; border-bottom: 2px solid rgba(0,0,0,0.05); padding-bottom: 8px; margin-bottom: 15px;">SURAT KETERANGAN HASIL</h3>
+                
+                <div class="student-photo-frame">
+                    <img id="imgStudentOutput" class="student-photo" src="" alt="Foto Siswa">
+                </div>
+
+                <table class="table-info">
+                    <tr><td>Nama Lengkap Siswa</td><td id="lblNama">-</td></tr>
+                    <tr><td>Nomor Induk Nasional (NISN)</td><td id="lblNisn">-</td></tr>
+                    <tr><td>Nomor Ujian Peserta</td><td id="lblNoPes">-</td></tr>
+                </table>
+                
+                <div style="margin-top: 25px;">
+                    <p style="font-size: 0.95rem; font-weight: 600;">Dinyatakan Resmi:</p>
+                    <span id="lblStatus" class="status-badge">LULUS</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADMINISTRATOR DASHBOARD PANEL -->
+        <div id="adminPanel" class="card admin-panel">
+            <div class="admin-header">
+                <h2>🛡️ Pusat Kontrol Web Administrator</h2>
+                <button class="btn btn-secondary" style="width: auto; padding: 6px 14px; font-size: 0.85rem;" onclick="logoutAdmin()">Keluar Sesi</button>
+            </div>
+
+            <!-- MENU EDIT TAMPILAN DASHBOARD -->
+            <div class="admin-section">
+                <h3>🎨 Kustomisasi & Edit Tampilan Dashboard</h3>
+                <div class="form-group">
+                    <label>Ganti Judul Sekolah / Instansi:</label>
+                    <input type="text" id="cfgSchoolTitle" oninput="liveUpdateStyle()">
+                </div>
+                <div class="form-group">
+                    <label>Ganti Sub-Judul Pengumuman:</label>
+                    <input type="text" id="cfgSubtitle" oninput="liveUpdateStyle()">
+                </div>
+                
+                <label>Skema Warna Dashboard:</label>
+                <div class="color-pickers">
+                    <div class="color-picker-item">
+                        <label>Warna Utama</label>
+                        <input type="color" id="cfgColorPrimary" onchange="liveUpdateStyle()">
+                    </div>
+                    <div class="color-picker-item">
+                        <label>Warna Header</label>
+                        <input type="color" id="cfgColorSecondary" onchange="liveUpdateStyle()">
+                    </div>
+                    <div class="color-picker-item">
+                        <label>Warna Latar</label>
+                        <input type="color" id="cfgColorBg" onchange="liveUpdateStyle()">
+                    </div>
+                </div>
+
+                <!-- UNGHAH LOGO SEKOLAH -->
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>🔄 Ganti Logo Sekolah (Upload Foto/Gambar):</label>
+                    <input type="file" id="logoFileInput" accept="image/*" onchange="uploadSchoolLogo(event)">
+                    <p style="font-size: 0.75rem; color: #64748b; margin-top: 4px;">Pilih foto logo sekolah Anda dari HP/PC untuk langsung mengubah logo Tut Wuri Handayani bawaan.</p>
+                </div>
+                
+                <button class="btn btn-success" style="font-size: 0.9rem; padding: 10px;" onclick="saveDashboardLayout()">Simpan Permanen Desain Tampilan</button>
+            </div>
+
+            <!-- JADWAL TIMER -->
+            <div class="admin-section">
+                <h3>⏰ Pengaturan Hitung Mundur Rilis</h3>
+                <div style="display: flex; gap: 12px; align-items: flex-end;">
+                    <div style="flex: 1;">
+                        <label>Tentukan Jam & Tanggal Rilis:</label>
+                        <input type="datetime-local" id="configReleaseTime">
+                    </div>
+                    <button class="btn btn-success" style="width: auto; height: 46px;" onclick="saveReleaseTime()">Terapkan Jadwal</button>
+                </div>
+            </div>
+
+            <!-- UNGGAH FOTO SISWA -->
+            <div class="admin-section">
+                <h3>📷 Menu Unggah Foto Profil Siswa</h3>
+                <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 10px;">
+                    Pilih foto siswa (Format gambar) lalu pasangkan dengan memasukkan <strong>NISN</strong> siswa tersebut agar foto otomatis muncul saat dicari.
+                </p>
+                <div style="background: white; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 10px;">
+                    <div style="display: flex; gap: 10px;">
+                        <div style="flex: 1;">
+                            <label>Masukkan NISN Murid Pemilik Foto:</label>
+                            <input type="text" id="uploadPhotoNisn" placeholder="Contoh: 0133718154">
+                        </div>
+                        <div style="flex: 1;">
+                            <label>Pilih File Foto Profil:</label>
+                            <input type="file" id="studentPhotoFileInput" accept="image/*">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" style="padding: 10px; font-size: 0.9rem;" onclick="processStudentPhotoUpload()">Simpan & Hubungkan Foto</button>
+                </div>
+
+                <h4 style="font-size: 0.9rem; margin: 15px 0 8px 0; color: #475569;">Daftar Foto Murid Terunggah:</h4>
+                <div class="photo-list-grid" id="photoListGrid">
+                    <!-- Dynamic photo entries -->
+                </div>
+            </div>
+
+            <!-- DATA EXCEL IMPORTER -->
+            <div class="admin-section">
+                <h3>📥 Impor File Excel Baru (Format CSV)</h3>
+                <div class="file-drop-zone" onclick="document.getElementById('csvFileInput').click()">
+                    📁 Klik untuk Memilih File CSV / Excel Kelulusan Baru
+                    <input type="file" id="csvFileInput" accept=".csv" style="display: none;" onchange="handleFileImport(event)">
+                </div>
+            </div>
+
+            <!-- MASTER TABLE DATA -->
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <h4 style="font-size: 0.95rem;">Siswa Terdata (<span id="studentCount">0</span> anak)</h4>
+                    <button class="btn btn-danger" style="width: auto; padding: 5px 12px; font-size: 0.8rem;" onclick="resetDatabaseToDefault()">Reset ke Data Awal Excel</button>
+                </div>
+                <div class="data-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>No. Ujian</th>
+                                <th>NISN</th>
+                                <th>Nama Murid</th>
+                                <th>Status Kelulusan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminStudentTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer id="mainFooter">
+        &copy; 2026 SD Negeri Badal 2. All Rights Reserved.
+    </footer>
+
+    <script>
+        // Default static backup
+        const originalBackupData = [{"NISN": "0133718154", "NAMA MURID": "AIRA IZZATUN NISAK", "NOMOR PESERTA": "001", "STATUS": "LULUS"}, {"NISN": "0135504608", "NAMA MURID": "ARJUNA TRIA CANDRA GEMILANG", "NOMOR PESERTA": "002", "STATUS": "LULUS"}, {"NISN": "0134011992", "NAMA MURID": "BIMA QIANO FERNANDO", "NOMOR PESERTA": "003", "STATUS": "LULUS"}, {"NISN": "3139189112", "NAMA MURID": "CINDY SETYO WATI", "NOMOR PESERTA": "004", "STATUS": "LULUS"}, {"NISN": "0143202301", "NAMA MURID": "DAFA ALFANUN HUDA", "NOMOR PESERTA": "005", "STATUS": "LULUS"}, {"NISN": "0124960600", "NAMA MURID": "EVA CLAUDIA TRI AMALIA", "NOMOR PESERTA": "006", "STATUS": "LULUS"}, {"NISN": "0136441433", "NAMA MURID": "FIRDA ISNA HIDAYATURIFA", "NOMOR PESERTA": "007", "STATUS": "LULUS"}, {"NISN": "0138464820", "NAMA MURID": "FIRDALIA BILQIS QURI'A AVISSINA", "NOMOR PESERTA": "008", "STATUS": "LULUS"}, {"NISN": "0131810031", "NAMA MURID": "HASAN ZAKARIA", "NOMOR PESERTA": "009", "STATUS": "LULUS"}, {"NISN": "3133074004", "NAMA MURID": "MEISYA TRI CAHYANI", "NOMOR PESERTA": "010", "STATUS": "LULUS"}, {"NISN": "0137522052", "NAMA MURID": "MOH. PUTRA DWI SETYAWAN", "NOMOR PESERTA": "011", "STATUS": "LULUS"}, {"NISN": "0131333027", "NAMA MURID": "MUHAMAD IZZUDDIN RAMADAN", "NOMOR PESERTA": "012", "STATUS": "LULUS"}, {"NISN": "0133285897", "NAMA MURID": "MUHAMAD ZAIDA IMANIA AS SHOFI", "NOMOR PESERTA": "013", "STATUS": "LULUS"}, {"NISN": "0138648608", "NAMA MURID": "MUHAMMAD DAFA MAHARDIKA", "NOMOR PESERTA": "014", "STATUS": "LULUS"}, {"NISN": "0139987889", "NAMA MURID": "MUHAMMAD NAUFAL ADITYA AS'AD", "NOMOR PESERTA": "015", "STATUS": "LULUS"}, {"NISN": "0123326443", "NAMA MURID": "MUHAMMAD REGA SAPUTRA", "NOMOR PESERTA": "016", "STATUS": "LULUS"}, {"NISN": "0135441303", "NAMA MURID": "NABILA HASNA AZ ZAHRA", "NOMOR PESERTA": "017", "STATUS": "LULUS"}, {"NISN": "0132896789", "NAMA MURID": "NAUMI AZKA ZAHIRA", "NOMOR PESERTA": "018", "STATUS": "LULUS"}, {"NISN": "0132058308", "NAMA MURID": "NAYRA NURFA SALSABILLA", "NOMOR PESERTA": "019", "STATUS": "LULUS"}, {"NISN": "0137282185", "NAMA MURID": "NOVA DWI CANTIKA", "NOMOR PESERTA": "020", "STATUS": "LULUS"}, {"NISN": "0134022421", "NAMA MURID": "NOVITA DEWI ANGGRAINI", "NOMOR PESERTA": "021", "STATUS": "LULUS"}, {"NISN": "0124531567", "NAMA MURID": "RIO STIYO PANDU", "NOMOR PESERTA": "022", "STATUS": "LULUS"}, {"NISN": "0136268510", "NAMA MURID": "SEPTIANA ANDINI", "NOMOR PESERTA": "023", "STATUS": "LULUS"}, {"NISN": "0137341309", "NAMA MURID": "SIDQIA DWI AYESHA", "NOMOR PESERTA": "024", "STATUS": "LULUS"}];
+
+        // State variables
+        let studentsDatabase = [];
+        let studentPhotos = {}; // NISN -> Base64 Image string
+        let releaseTimeStr = "";
+        let countdownInterval = null;
+        let isAdminLoggedIn = false;
+        
+        // Custom UI State
+        let themeConfig = {
+            schoolTitle: "SD NEGERI BADAL 2",
+            subtitle: "Sistem Informasi Pengumuman Kelulusan Siswa Kelas VI",
+            colorPrimary: "#1e3a8a",
+            colorSecondary: "#0f172a",
+            colorBg: "#f0f4f8",
+            logoBase64: ""
+        };
+
+        window.onload = function() {
+            // Load DB
+            if (localStorage.getItem('students_db')) {
+                studentsDatabase = JSON.parse(localStorage.getItem('students_db'));
+            } else {
+                studentsDatabase = [...originalBackupData];
+                localStorage.setItem('students_db', JSON.stringify(studentsDatabase));
+            }
+
+            // Load Photos
+            if (localStorage.getItem('student_photos')) {
+                studentPhotos = JSON.parse(localStorage.getItem('student_photos'));
+            }
+
+            // Load Timer
+            if (localStorage.getItem('release_time')) {
+                releaseTimeStr = localStorage.getItem('release_time');
+            } else {
+                let d = new Date();
+                d.setDate(d.getDate() - 1);
+                releaseTimeStr = d.toISOString().slice(0, 16);
+                localStorage.setItem('release_time', releaseTimeStr);
+            }
+            document.getElementById('configReleaseTime').value = releaseTimeStr;
+
+            // Load Dashboard Theme Layout
+            if (localStorage.getItem('theme_config')) {
+                themeConfig = JSON.parse(localStorage.getItem('theme_config'));
+            }
+            
+            // Populate config inputs
+            document.getElementById('cfgSchoolTitle').value = themeConfig.schoolTitle;
+            document.getElementById('cfgSubtitle').value = themeConfig.subtitle;
+            document.getElementById('cfgColorPrimary').value = themeConfig.colorPrimary;
+            document.getElementById('cfgColorSecondary').value = themeConfig.colorSecondary;
+            document.getElementById('cfgColorBg').value = themeConfig.colorBg;
+
+            applyThemeStyles();
+            startCountdownEngine();
+            refreshAdminTable();
+            refreshPhotoGrid();
+        };
+
+        // APPLY LAYOUT CONFIG
+        function applyThemeStyles() {
+            document.getElementById('txtTitleSchool').innerText = themeConfig.schoolTitle;
+            document.getElementById('txtSubTitle').innerText = themeConfig.subtitle;
+            
+            document.documentElement.style.setProperty('--primary-color', themeConfig.colorPrimary);
+            document.documentElement.style.setProperty('--secondary-color', themeConfig.colorSecondary);
+            document.documentElement.style.setProperty('--bg-color', themeConfig.colorBg);
+            
+            if (themeConfig.logoBase64) {
+                document.getElementById('logoApp').src = themeConfig.logoBase64;
+            }
+        }
+
+        function liveUpdateStyle() {
+            document.getElementById('txtTitleSchool').innerText = document.getElementById('cfgSchoolTitle').value;
+            document.getElementById('txtSubTitle').innerText = document.getElementById('cfgSubtitle').value;
+            
+            document.documentElement.style.setProperty('--primary-color', document.getElementById('cfgColorPrimary').value);
+            document.documentElement.style.setProperty('--secondary-color', document.getElementById('cfgColorSecondary').value);
+            document.documentElement.style.setProperty('--bg-color', document.getElementById('cfgColorBg').value);
+        }
+
+        function saveDashboardLayout() {
+            themeConfig.schoolTitle = document.getElementById('cfgSchoolTitle').value;
+            themeConfig.subtitle = document.getElementById('cfgSubtitle').value;
+            themeConfig.colorPrimary = document.getElementById('cfgColorPrimary').value;
+            themeConfig.colorSecondary = document.getElementById('cfgColorSecondary').value;
+            themeConfig.colorBg = document.getElementById('cfgColorBg').value;
+            
+            localStorage.setItem('theme_config', JSON.stringify(themeConfig));
+            alert("Desain tampilan kustom dashboard berhasil disimpan secara permanen!");
+        }
+
+        function uploadSchoolLogo(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                themeConfig.logoBase64 = e.target.result;
+                document.getElementById('logoApp').src = themeConfig.logoBase64;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // STUDENT PHOTOS UPLOAD SYSTEM
+        function processStudentPhotoUpload() {
+            const nisn = document.getElementById('uploadPhotoNisn').value.trim();
+            const fileInput = document.getElementById('studentPhotoFileInput');
+            const file = fileInput.files[0];
+
+            if (!nisn || !file) {
+                alert("Harap isi NISN murid dan pilih file gambar foto terlebih dahulu!");
+                return;
+            }
+
+            const studentExists = studentsDatabase.some(s => s.NISN === nisn);
+            if (!studentExists) {
+                alert("Peringatan: NISN " + nisn + " saat ini tidak ditemukan di tabel siswa. Foto tetap disimpan.");
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                studentPhotos[nisn] = e.target.result;
+                localStorage.setItem('student_photos', JSON.stringify(studentPhotos));
+                refreshPhotoGrid();
+                document.getElementById('uploadPhotoNisn').value = '';
+                fileInput.value = '';
+                alert("Foto siswa berhasil diunggah dan dihubungkan ke NISN " + nisn + "!");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removePhoto(nisn) {
+            if (confirm("Hapus foto untuk siswa dengan NISN " + nisn + "?")) {
+                delete studentPhotos[nisn];
+                localStorage.setItem('student_photos', JSON.stringify(studentPhotos));
+                refreshPhotoGrid();
+            }
+        }
+
+        function refreshPhotoGrid() {
+            const grid = document.getElementById('photoListGrid');
+            grid.innerHTML = '';
+            const keys = Object.keys(studentPhotos);
+            
+            if (keys.length === 0) {
+                grid.innerHTML = '<p style="font-size:0.8rem; color:#94a3b8; padding:10px;">Belum ada foto siswa yang diunggah.</p>';
+                return;
+            }
+
+            keys.forEach(nisn => {
+                const div = document.createElement('div');
+                div.className = 'photo-item';
+                div.innerHTML = `
+                    <img src="${studentPhotos[nisn]}" class="photo-thumb">
+                    <div style="flex:1; min-width:0;">
+                        <div style="font-weight:bold; font-size:0.8rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">NISN: ${nisn}</div>
+                        <span style="font-size:0.7rem; color:red; cursor:pointer;" onclick="removePhoto('${nisn}')">🗑️ Hapus</span>
+                    </div>
+                `;
+                grid.appendChild(div);
+            });
+        }
+
+        // COUNTDOWN TIMER ENGINE
+        function startCountdownEngine() {
+            if (countdownInterval) clearInterval(countdownInterval);
+            function updateTimer() {
+                const now = new Date().getTime();
+                const target = new Date(releaseTimeStr).getTime();
+                const distance = target - now;
+                const cdSection = document.getElementById('countdownSection');
+                const formBlock = document.getElementById('searchFormBlock');
+                const lockedBlock = document.getElementById('searchLockedBlock');
+
+                if (distance > 0) {
+                    cdSection.style.display = 'block';
+                    formBlock.style.display = 'none';
+                    lockedBlock.style.display = 'block';
+                    document.getElementById('timer-d').innerText = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+                    document.getElementById('timer-h').innerText = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+                    document.getElementById('timer-m').innerText = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+                    document.getElementById('timer-s').innerText = String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+                } else {
+                    cdSection.style.display = 'none';
+                    formBlock.style.display = 'block';
+                    lockedBlock.style.display = 'none';
+                    clearInterval(countdownInterval);
+                }
+            }
+            updateTimer();
+            countdownInterval = setInterval(updateTimer, 1000);
+        }
+
+        // SEARCH PUBLIC FUNCTION
+        function executeSearch() {
+            const searchInput = document.getElementById('searchInput').value.trim().toUpperCase();
+            const resultBox = document.getElementById('searchResultBox');
+            const errorBox = document.getElementById('searchError');
+
+            if (searchInput === "") {
+                alert("Silakan masukkan NISN atau Nomor Peserta Ujian!");
+                return;
+            }
+
+            const match = studentsDatabase.find(s => 
+                (s.NISN && s.NISN.toString().trim() === searchInput) ||
+                (s['NOMOR PESERTA'] && s['NOMOR PESERTA'].toString().trim() === searchInput) ||
+                (s['NOMOR PESERTA'] && s['NOMOR PESERTA'].toString().trim().padStart(3, '0') === searchInput.padStart(3, '0'))
+            );
+
+            if (match) {
+                errorBox.style.display = 'none';
+                document.getElementById('lblNama').innerText = match['NAMA MURID'];
+                document.getElementById('lblNisn').innerText = match.NISN || '-';
+                document.getElementById('lblNoPes').innerText = match['NOMOR PESERTA'] || '-';
+                
+                const status = match.STATUS.toUpperCase();
+                const badge = document.getElementById('lblStatus');
+                badge.innerText = status;
+
+                // Load individual student image if uploaded, else default blank profile avatar
+                const imgEl = document.getElementById('imgStudentOutput');
+                if (studentPhotos[match.NISN]) {
+                    imgEl.src = studentPhotos[match.NISN];
+                } else {
+                    imgEl.src = "https://cdn-icons-png.flaticon.com/512/1946/1946429.png"; 
+                }
+
+                resultBox.className = (status === 'LULUS' || status.includes('LULUS')) ? "result-box status-lulus" : "result-box status-tidak";
+                resultBox.style.display = 'block';
+                resultBox.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                resultBox.style.display = 'none';
+                errorBox.style.display = 'block';
+            }
+        }
+
+        // ADMIN ACCESS CONTROLS
+        function toggleAdminView() {
+            const panel = document.getElementById('adminPanel');
+            if (isAdminLoggedIn) {
+                panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+            } else {
+                const p = prompt("Masukkan Kata Sandi Akses Administrator:");
+                if (p === 'admin123') {
+                    isAdminLoggedIn = true;
+                    panel.style.display = 'block';
+                    panel.scrollIntoView({ behavior: 'smooth' });
+                } else if (p !== null) {
+                    alert("Sandi Salah! Akses menu ditolak.");
+                }
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            document.getElementById('adminPanel').style.display = 'none';
+        }
+
+        function saveReleaseTime() {
+            releaseTimeStr = document.getElementById('configReleaseTime').value;
+            localStorage.setItem('release_time', releaseTimeStr);
+            startCountdownEngine();
+            alert("Jadwal hitung mundur rilis berhasil dikunci!");
+        }
+
+        function handleFileImport(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const rows = e.target.result.split(/\r?\n/);
+                let sep = rows[0].includes(';') ? ';' : ',';
+                let hRow = 0;
+                for(let i=0; i<rows.length; i++) {
+                    if(rows[i].toUpperCase().includes('NISN')) { hRow = i; break; }
+                }
+                let hd = rows[hRow].split(sep).map(h => h.trim().replace(/^"|"$/g, '').toUpperCase());
+                let iN = hd.indexOf('NISN'), iM = hd.findIndex(h => h.includes('NAMA')), iP = hd.findIndex(h => h.includes('PESERTA')), iS = hd.indexOf('STATUS');
+                
+                if (iN === -1 || iM === -1 || iS === -1) return alert("Struktur Kolom File Tidak Cocok!");
+                
+                let parsed = [];
+                for (let i = hRow + 1; i < rows.length; i++) {
+                    if (!rows[i].trim()) continue;
+                    let col = rows[i].split(sep).map(c => c.trim().replace(/^"|"$/g, ''));
+                    if (col.length < hd.length) continue;
+                    parsed.push({
+                        "NISN": col[iN],
+                        "NAMA MURID": col[iM],
+                        "NOMOR PESERTA": iP !== -1 ? col[iP] : String(parsed.length + 1),
+                        "STATUS": col[iS]
+                    });
+                }
+                if (parsed.length > 0 && confirm("Impor " + parsed.length + " data murid baru dan perbarui sistem?")) {
+                    studentsDatabase = parsed;
+                    localStorage.setItem('students_db', JSON.stringify(studentsDatabase));
+                    refreshAdminTable();
+                    alert("Database kelulusan sukses diperbarui!");
+                }
+            };
+            reader.readAsText(file, 'UTF-8');
+            event.target.value = '';
+        }
+
+        function refreshAdminTable() {
+            document.getElementById('studentCount').innerText = studentsDatabase.length;
+            const tbody = document.getElementById('adminStudentTableBody');
+            tbody.innerHTML = '';
+            studentsDatabase.forEach(s => {
+                let tr = document.createElement('tr');
+                tr.innerHTML = `<td><strong>${s['NOMOR PESERTA']}</strong></td><td>${s.NISN}</td><td>${s['NAMA MURID']}</td><td><span style="color:${s.STATUS.toUpperCase().includes('LULUS')?'#16a34a':'#dc2626'};font-weight:bold;">${s.STATUS}</span></td>`;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function resetDatabaseToDefault() {
+            if (confirm("Kembalikan ke data awal bawaan asli Excel (24 murid)?")) {
+                studentsDatabase = [...originalBackupData];
+                localStorage.setItem('students_db', JSON.stringify(studentsDatabase));
+                refreshAdminTable();
+                alert("Data berhasil di-reset.");
+            }
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') executeSearch();
+        });
+    </script>
+</body>
+</html>
